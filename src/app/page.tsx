@@ -5,6 +5,7 @@ export default function Home() {
     <main style={styles.main}>
       <div style={styles.container}>
         <h1 style={styles.title}>Engineer Board Counter Demo</h1>
+        <p>hola soy coco</p>
         <p style={styles.description}>
           A production-ready Next.js application demonstrating clean architecture
           principles

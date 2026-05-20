@@ -1,6 +1,11 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 
 export default function Home() {
+  const [count, setCount] = useState(0);
+
   return (
     <main style={styles.main}>
       <div style={styles.container}>
@@ -9,6 +14,28 @@ export default function Home() {
           A production-ready Next.js application demonstrating clean architecture
           principles
         </p>
+
+        <div style={styles.counterSection}>
+          <span style={styles.counterValue} aria-label="counter value">
+            {count}
+          </span>
+          <div style={styles.counterButtons}>
+            <button
+              type="button"
+              style={styles.plusButton}
+              onClick={() => setCount((c) => c + 1)}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              style={styles.plusThreeButton}
+              onClick={() => setCount((c) => c + 3)}
+            >
+              +3
+            </button>
+          </div>
+        </div>
 
         <div style={styles.features}>
           <div style={styles.feature}>
@@ -104,7 +131,48 @@ const styles = {
   description: {
     fontSize: '1.2rem',
     color: '#666',
+    marginBottom: '2rem',
+  },
+  counterSection: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '1.5rem',
     marginBottom: '3rem',
+    padding: '1.5rem',
+    backgroundColor: '#f9f9f9',
+    borderRadius: '8px',
+    border: '1px solid #e0e0e0',
+  },
+  counterValue: {
+    fontSize: '2rem',
+    fontWeight: 'bold',
+    minWidth: '3rem',
+    textAlign: 'center',
+    color: '#111',
+  },
+  counterButtons: {
+    display: 'flex',
+    gap: '0.75rem',
+  },
+  plusButton: {
+    padding: '0.6rem 1.2rem',
+    fontSize: '1.1rem',
+    fontWeight: '600',
+    color: 'white',
+    backgroundColor: '#374151',
+    border: 'none',
+    borderRadius: '6px',
+    cursor: 'pointer',
+  },
+  plusThreeButton: {
+    padding: '0.6rem 1.2rem',
+    fontSize: '1.1rem',
+    fontWeight: '600',
+    color: 'white',
+    backgroundColor: '#22c55e',
+    border: 'none',
+    borderRadius: '6px',
+    cursor: 'pointer',
   },
   features: {
     display: 'grid',
